@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online-Скорая — Пациент</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="logo.png" alt="Логотип" class="nav-logo">
+      <h1>Online-Скорая — <span id="userRole">Пациент</span></h1>
+    </div>
+    <div>
+      <button class="theme-toggle" id="themeToggle">Тёмная тема</button>
+      <button id="logoutBtn">Выйти</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="card">
+      <h2>Подать обращение</h2>
+      <form id="appealForm">
+        <label>ФИО *</label>
+        <input type="text" id="fio" placeholder="Иванов Иван Иванович" required>
+
+        <label>Возраст *</label>
+        <input type="number" id="age" min="1" max="120" placeholder="45" required>
+
+        <label>Телефон</label>
+        <input type="tel" id="phone" placeholder="+7 9xx xxx-xx-xx" pattern="^\+?\d[\d\-\s\(\)]{7,}$" inputmode="tel">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="name@example.com" inputmode="email">
+
+
+        <label>Город / Населённый пункт</label>
+        <input type="text" id="location" placeholder="Москва">
+
+        <label>Хронические заболевания</label>
+        <!-- Мультиселект с поиском -->
+        <div class="chronic-container" id="chronicContainer">
+          <div class="selected-chips" id="chronicChips" aria-label="Выбранные заболевания"></div>
+          <input type="text" id="chronicSearch" placeholder="Начните вводить и выберите из списка..." autocomplete="off">
+          <div class="dropdown-list" id="chronicDropdown"></div>
+        </div>
+
+        <label>Симптомы *</label>
+        <textarea id="symptoms" rows="4" placeholder="Опишите подробно..." required></textarea>
+
+        <button type="submit" style="background: #3b82f6; color: white; font-weight: 600;">
+          Отправить обращение
+        </button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Мои обращения</h2>
+      <table class="table" id="appealsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Дата и время</th>
+            <th>Симптомы</th>
+            <th>Статус</th>
+            <th>Приоритет</th>
+            <th>Тип приёма</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="6" style="text-align:center; color:#64748b;">Загрузка...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="patient.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online-Скорая — Врач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1>Online-Скорая — Врач</h1>
+    </div>
+    <div>
+      <button class="theme-toggle" id="themeToggle">Тёмная тема</button>
+      <button id="logoutBtn">Выйти</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="card">
+      <h2>Заявки</h2>
+
+      <!-- Вкладки -->
+      <div class="tabs">
+        <button id="tabAll" class="tab active">Обращения пациентов</button>
+        <button id="tabMine" class="tab">Мои обращения в работе</button>
+        <button id="tabHistory" class="tab">История завершённых</button>
+      </div>
+
+      <!-- Фильтры: ДЛЯ ОБЩЕЙ ОЧЕРЕДИ -->
+      <div class="filters filters-all" id="filtersAll" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;">
+        <select id="fltAllStatus" aria-label="Фильтр по статусу">
+          <option value="new">Новое</option>
+          <option value="">Все статусы</option>
+        </select>
+        <select id="fltAllType" aria-label="Фильтр по типу приёма">
+          <option value="">Все типы</option>
+          <option value="срочный">Срочный</option>
+          <option value="первоочередной">Первоочередной</option>
+          <option value="плановый">Плановый</option>
+        </select>
+        <button class="btn" id="applyAll" type="button">Применить</button>
+      </div>
+
+      <!-- Фильтры: ДЛЯ МОИХ (и ИСТОРИИ) -->
+      <div class="filters filters-mine" id="filtersMine" style="display:none;gap:8px;flex-wrap:wrap;margin:8px 0 12px;">
+        <select id="fltMineStatus" aria-label="Фильтр по статусу">
+          <option value="in-progress">В работе</option>
+          <option value="done">Завершено</option>
+          <option value="">Все статусы</option>
+        </select>
+        <select id="fltMineType" aria-label="Фильтр по типу приёма">
+          <option value="">Все типы</option>
+          <option value="срочный">Срочный</option>
+          <option value="первоочередной">Первоочередной</option>
+          <option value="плановый">Плановый</option>
+        </select>
+        <button class="btn" id="applyMine" type="button">Применить</button>
+      </div>
+
+      <!-- Таблица -->
+      <table class="table" id="doctorTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Пациент</th>
+            <th>Симптомы</th>
+            <th>Статус</th>
+            <th>Приоритет</th>
+            <th>Тип</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="7" style="text-align:center;">Загрузка...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Модалка карточки обращения -->
+  <div id="appealModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close" aria-label="Закрыть">×</button>
+      <h3>Карточка обращения</h3>
+      <div id="appealDetails" class="details"></div>
+    </div>
+  </div>
+
+  <script src="doctor.js"></script>
+</body>
+</html>
+  
